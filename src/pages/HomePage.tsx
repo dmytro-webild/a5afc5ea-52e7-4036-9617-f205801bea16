@@ -16,23 +16,23 @@ const HERO_TUNNEL_SCREENS = [
     alt: "Double room at Manasek Al Bait Hotel with a double bed, white linens, wardrobe, air conditioning, mini fridge with kettle, and wall-mounted TV"
   },
   {
-    src: "photo://Masjid al Haram and the Kaaba in Makkah at dusk",
-    alt: "Al-Masjid al-Haram and the Kaaba in Makkah at dusk"
+    src: "https://img.b2bpic.net/free-photo/timelapse-shot-lights-italy-venice-canals-night-time_181624-9788.jpg",
+    alt: "mosque at dusk"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208413-djpm8zbx.png",
     alt: "Triple room at Manasek Al Bait Hotel with three single beds, dark wood and grey padded headboard panels, wall sconces, and patterned navy carpet"
   },
   {
-    src: "photo://Grand Mosque courtyard and minarets in Makkah at night",
-    alt: "Grand Mosque courtyard and minarets in Makkah at night"
+    src: "https://img.b2bpic.net/free-photo/view-famous-grand-mosque-abu-dhabi-by-night-uae_268835-1071.jpg",
+    alt: "grand mosque courtyard minarets night"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208416-bc2xhlc8.png",
     alt: "Quadruple room at Manasek Al Bait Hotel with four single beds dressed in white linens and sage green runners, rolled towels, slippers, and grey curtains"
   },
   {
-    src: "photo://Makkah skyline and clock tower near the Haram at sunset",
+    src: "https://img.b2bpic.net/free-photo/bangkok-thailand-august-12-2016-beautiful-luxury-bedroom-int_1203-2347.jpg",
     alt: "Makkah skyline and clock tower near the Haram at sunset"
   },
   {
