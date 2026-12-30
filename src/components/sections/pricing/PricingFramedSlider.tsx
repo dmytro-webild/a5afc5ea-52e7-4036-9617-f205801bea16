@@ -7,6 +7,7 @@ import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
 import { useImageReady, usePreloadImages } from "@/components/kit/kitMotion";
 import Media, { MotionMedia } from "@/components/kit/Media";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -129,9 +130,7 @@ const PricingFramedSlider = ({
                         </div>
                         {item.description && <p className="max-w-[22rem] text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{item.description}</p>}
                         {item.cta && (
-                          <a href={item.cta.href} className="btn-secondary">
-                            {item.cta.text}
-                          </a>
+                          <ButtonArrow text={item.cta.text} href={item.cta.href} />
                         )}
                       </div>
                     </div>

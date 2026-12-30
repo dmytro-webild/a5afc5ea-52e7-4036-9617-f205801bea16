@@ -4,6 +4,7 @@ import { scrollRange } from "@/components/kit/kitMotion";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import EraTitle from "@/components/kit/EraTitle";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -111,9 +112,7 @@ const FaqPlusAccordion = ({
           })}
         </ul>
         {cta?.text && (
-          <a href={cta.href} className="btn-link mt-[clamp(2rem,4vw,3rem)]">
-            {cta.text}
-          </a>
+          <ButtonArrow text={cta.text} href={cta.href} className="mt-[clamp(2rem,4vw,3rem)]" />
         )}
       </div>
     </section>
