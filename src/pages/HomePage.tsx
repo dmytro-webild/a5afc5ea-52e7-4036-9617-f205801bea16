@@ -16,24 +16,24 @@ const HERO_TUNNEL_SCREENS = [
     alt: "Double room at Manasek Al Bait Hotel with a double bed, white linens, wardrobe, air conditioning, mini fridge with kettle, and wall-mounted TV"
   },
   {
-    src: "photo://Masjid al Haram Makkah mosque illuminated at night",
-    alt: "Masjid al Haram mosque in Makkah illuminated at night"
+    src: "https://img.b2bpic.net/free-photo/modern-bedroom-with-elegant-bed-stylish-interior-neutral-warm-tones_169016-72752.jpg",
+    alt: "Masjid al Haram Makkah mosque illuminated at night"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208413-djpm8zbx.png",
     alt: "Triple room at Manasek Al Bait Hotel with three single beds, dark wood and grey padded headboard panels, wall sconces, and patterned navy carpet"
   },
   {
-    src: "photo://Masjid al Haram courtyard and Kaaba in Makkah",
-    alt: "Masjid al Haram courtyard and the Kaaba in Makkah"
+    src: "https://img.b2bpic.net/free-photo/modern-bedroom-with-elegant-bed-stylish-interior-neutral-warm-tones_169016-72752.jpg",
+    alt: "Masjid al Haram courtyard and Kaaba in Makkah"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208416-bc2xhlc8.png",
     alt: "Quadruple room at Manasek Al Bait Hotel with four single beds dressed in white linens and sage green runners, rolled towels, slippers, and grey curtains"
   },
   {
-    src: "photo://Makkah clock tower and skyline at sunset",
-    alt: "Makkah skyline and clock tower near the Haram at sunset"
+    src: "https://img.b2bpic.net/free-photo/modern-bedroom-with-elegant-bed-stylish-interior-neutral-warm-tones_169016-72752.jpg",
+    alt: "Makkah clock tower and skyline at sunset"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png",
@@ -110,8 +110,8 @@ export default function HomePage() {
               imageAlt: "Modern bedroom with an elegant bed and warm neutral interior tones"
             },
             {
-              imageSrc: "photo://serene hotel lobby warm stone arches sunlight",
-              imageAlt: "Serene hotel lobby with warm stone arches and soft natural light"
+              imageSrc: "https://img.b2bpic.net/free-photo/serene-minimalist-spa-interior-meditation-space_23-2151935113.jpg",
+              imageAlt: "hotel lobby warm stone arches sunlight"
             }
           ]}
         />
@@ -141,8 +141,8 @@ export default function HomePage() {
               name: "Prayer areas",
               price: "Included",
               description: "Dedicated spaces set aside for daily prayers.",
-              imageSrc: "photo://serene mosque prayer hall carpets arch warm light",
-              imageAlt: "Quiet carpeted prayer hall with warm arched lighting"
+              imageSrc: "https://img.b2bpic.net/free-photo/majestic-islamic-palace-interior-sunrise-illustration_23-2151985437.jpg",
+              imageAlt: "mosque prayer hall carpets warm light"
             },
             {
               name: "Concierge desk",
@@ -155,8 +155,8 @@ export default function HomePage() {
               name: "On-site dining",
               price: "On site",
               description: "Local and international dishes served daily.",
-              imageSrc: "photo://elegant hotel dining table breakfast warm light",
-              imageAlt: "Hotel dining room set with breakfast in warm morning light"
+              imageSrc: "https://img.b2bpic.net/free-photo/beautiful-dish-set-gilded-candlesticks_140725-2255.jpg",
+              imageAlt: "elegant hotel dining table breakfast"
             },
             {
               name: "Quiet lounge",
@@ -169,8 +169,8 @@ export default function HomePage() {
               name: "Free Wi-Fi",
               price: "Complimentary",
               description: "Stay in touch with family back home.",
-              imageSrc: "photo://quiet hotel desk with laptop warm morning light",
-              imageAlt: "Laptop on a calm hotel room desk in warm morning light"
+              imageSrc: "https://img.b2bpic.net/free-photo/gardening_23-2148020380.jpg",
+              imageAlt: "hotel desk with laptop morning light"
             }
           ]}
         />
