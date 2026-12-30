@@ -108,8 +108,8 @@ export default function HomePage() {
               name: "Spacious suites",
               price: "On inquiry",
               description: "Room to rest comfortably alone or with family.",
-              imageSrc: "https://img.b2bpic.net/free-photo/modern-luxury-bedroom-suite-bathroom_105762-1791.jpg",
-              imageAlt: "modern luxury bedroom suite and bathroom"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png",
+              imageAlt: "Spacious room at Manasek Al Bait Hotel with five single beds, warm recessed lighting, and dark wood finishes"
             },
             {
               name: "On-site dining",
@@ -152,7 +152,7 @@ export default function HomePage() {
               name: "Double Room",
               price: "By quote",
               period: "per night",
-              description: "A quiet room for two with soft bedding, air conditioning, and easy rest between prayers.",
+              description: "A quiet room for two with a double bed, air conditioning, wall TV, mini fridge, kettle, and wardrobe for calm rest between prayers.",
               specs: [
                 {
                   label: "Guests",
@@ -160,15 +160,15 @@ export default function HomePage() {
                 },
                 {
                   label: "Beds",
-                  value: "1 king bed"
+                  value: "1 double bed"
                 },
                 {
                   label: "Bath",
                   value: "Private"
                 }
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-bedroom-with-interior-stuff-beige-tones_181624-33128.jpg",
-              imageAlt: "High angle shot of a bedroom with interior stuff in beige tones",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208415-v2qets2l.png",
+              imageAlt: "Double room at Manasek Al Bait Hotel with a double bed, white linens, wardrobe, air conditioning, mini fridge with kettle, and wall-mounted TV",
               cta: {
                 text: "Send inquiry",
                 href: "#contact-visit-arch"
@@ -178,7 +178,7 @@ export default function HomePage() {
               name: "Triple Room",
               price: "By quote",
               period: "per night",
-              description: "Comfortable space for three pilgrims with separate beds, calm lighting, and room for luggage.",
+              description: "Comfortable space for three pilgrims with three single beds, padded headboard lighting, crisp linens, and dark wood finishes.",
               specs: [
                 {
                   label: "Guests",
@@ -193,36 +193,88 @@ export default function HomePage() {
                   value: "Private"
                 }
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/pillow-bed_1203-3751.jpg",
-              imageAlt: "Pillow on bed",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208413-djpm8zbx.png",
+              imageAlt: "Triple room at Manasek Al Bait Hotel with three single beds, dark wood and grey padded headboard panels, wall sconces, and patterned navy carpet",
               cta: {
                 text: "Ask about room",
                 href: "#contact-visit-arch"
               }
             },
             {
-              name: "Family Suite",
+              name: "Quadruple Room",
               price: "By quote",
               period: "per night",
-              description: "Generous suite for families with a sitting area, extra storage, and peaceful sleep together.",
+              description: "Spacious room for four pilgrims with four single beds, sage bed runners, rolled towels, floor mats with slippers, and full-length curtains.",
               specs: [
                 {
                   label: "Guests",
-                  value: "4 to 5"
+                  value: "4"
                 },
                 {
                   label: "Beds",
-                  value: "King and twins"
+                  value: "4 single beds"
                 },
                 {
                   label: "Bath",
                   value: "Private"
                 }
               ],
-              imageSrc: "https://img.b2bpic.net/free-photo/elephant-towel_1203-7366.jpg",
-              imageAlt: "towels folded into elephant shapes",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208416-bc2xhlc8.png",
+              imageAlt: "Quadruple room at Manasek Al Bait Hotel with four single beds dressed in white linens and sage green runners, rolled towels, slippers, and grey curtains",
+              cta: {
+                text: "Send inquiry",
+                href: "#contact-visit-arch"
+              }
+            },
+            {
+              name: "Quintuple Room",
+              price: "By quote",
+              period: "per night",
+              description: "Generous room for families and groups with five single beds, warm recessed lighting, mini fridge, kettle, and dark wood bedside tables.",
+              specs: [
+                {
+                  label: "Guests",
+                  value: "5"
+                },
+                {
+                  label: "Beds",
+                  value: "5 single beds"
+                },
+                {
+                  label: "Bath",
+                  value: "Private"
+                }
+              ],
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png",
+              imageAlt: "Quintuple room at Manasek Al Bait Hotel with five single beds, padded grey and dark wood headboard with recessed lighting, and patterned carpet",
               cta: {
                 text: "Request rates",
+                href: "#contact-visit-arch"
+              }
+            },
+            {
+              name: "Guest Room",
+              price: "By quote",
+              period: "per night",
+              description: "Additional room option at Manasek Al Bait Hotel. Share your travel dates and party size to confirm layout and availability.",
+              specs: [
+                {
+                  label: "Guests",
+                  value: "On request"
+                },
+                {
+                  label: "Beds",
+                  value: "On request"
+                },
+                {
+                  label: "Rates",
+                  value: "By quote"
+                }
+              ],
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208419-214cy4np.png",
+              imageAlt: "Guest room interior at Manasek Al Bait Hotel",
+              cta: {
+                text: "Ask about room",
                 href: "#contact-visit-arch"
               }
             }
