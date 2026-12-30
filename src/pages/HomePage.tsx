@@ -1,0 +1,309 @@
+import { lazy } from "react";
+import HeroArchPosterModel from "@/components/sections/hero/HeroArchPosterModel";
+import FeaturesModelFlightEra from "@/components/sections/features/FeaturesModelFlightEra";
+import AboutArchCurveEra from "@/components/sections/about/AboutArchCurveEra";
+import ProductShopNiche from "@/components/sections/product/ProductShopNiche";
+import PricingFramedSlider from "@/components/sections/pricing/PricingFramedSlider";
+import TestimonialPhotoQuote from "@/components/sections/testimonial/TestimonialPhotoQuote";
+import FaqPlusAccordion from "@/components/sections/faq/FaqPlusAccordion";
+import ContactVisitArch from "@/components/sections/contact/ContactVisitArch";
+
+const Custom3d = lazy(() => import("@/components/custom/Custom3d").then((m) => ({ default: m.Custom3d })));
+
+export default function HomePage() {
+  return (
+    <>
+      <div id="hero" data-webild-section="HeroArchPosterModel" data-webild-section-id="HeroArchPosterModel-1" data-section="hero" className="contents" data-scene>
+        <HeroArchPosterModel
+          title="Manasek Al Bait"
+          script="Makkah"
+          labelLeft="Ibrahim Al Khalil"
+          labelRight="Near the Haram"
+          marquee={[
+            "In Jarham",
+            "Near Haram",
+            "Quiet rooms"
+          ]}
+          imageSrc="https://img.b2bpic.net/free-photo/bangkok-thailand-august-12-2016-beautiful-luxury-bedroom-int_1203-2347.jpg"
+          imageAlt="modern luxury hotel bedroom interior"
+          cta={{
+            text: "Send an inquiry",
+            href: "#contact-visit-arch"
+          }}
+          media="model"
+          modelNode={<Custom3d />}
+        />
+      </div>
+
+      <div id="flight" data-webild-section="FeaturesModelFlightEra" data-webild-section-id="FeaturesModelFlightEra-1" data-section="flight">
+        <FeaturesModelFlightEra
+          ariaLabel="Why Manasek Al Bait Hotel"
+          items={[
+            {
+              side: "right",
+              label: "The suites",
+              title: "Quiet space after prayers.",
+              description: "Cool, spotless rooms thoughtfully arranged for unhurried rest, privacy, and peace of mind.",
+              pose: {
+                ry: -45,
+                rx: 6,
+                scale: 0.88
+              }
+            },
+            {
+              label: "The lobby",
+              title: "Ready for every arrival.",
+              description: "Attentive reception, local directions, and smooth check-in for solo pilgrims and families.",
+              pose: {
+                ry: -135,
+                rx: 10,
+                scale: 0.88
+              }
+            }
+          ]}
+        />
+      </div>
+
+      <div id="about" data-webild-section="AboutArchCurveEra" data-webild-section-id="AboutArchCurveEra-1" data-section="about">
+        <AboutArchCurveEra
+          title="A calm Makkah base"
+          label="Ibrahim Al Khalil, Jarham, Makkah 24233"
+          placeTitle="Jarham, Makkah"
+          description="Located on Ibrahim Al Khalil in Jarham, Manasek Al Bait Hotel offers pilgrims a calm base near the Haram, with clear communication, warm service, and practical comfort."
+          note="A quiet pause in Makkah"
+          items={[
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-bedroom-with-elegant-bed-stylish-interior-neutral-warm-tones_169016-72752.jpg",
+              imageAlt: "Modern bedroom with an elegant bed stylish interior in neutral warm tones"
+            },
+            {
+              imageSrc: "https://img.b2bpic.net/free-photo/historic-stairwell-lightwell-up-light_169016-69959.jpg",
+              imageAlt: "Historic stairwell lightwell up to the light"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="product-shop-niche" data-webild-section="ProductShopNiche" data-webild-section-id="ProductShopNiche-1" data-section="product-shop-niche">
+        <ProductShopNiche
+          buyText=""
+          soldOutText=""
+          title="Comfort between prayers"
+          items={[
+            {
+              name: "City views",
+              price: "Included",
+              description: "Look out over the surrounding streets of Makkah.",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-tokyo-street-background_23-2149394896.jpg",
+              imageAlt: "Modern tokyo street background"
+            },
+            {
+              name: "Concierge desk",
+              price: "Included",
+              description: "Help with local directions, transport, and stay requests.",
+              imageSrc: "https://img.b2bpic.net/free-photo/golden-bell-hotel_1398-2928.jpg",
+              imageAlt: "Golden bell  in hotel"
+            },
+            {
+              name: "Spacious suites",
+              price: "On inquiry",
+              description: "Room to rest comfortably alone or with family.",
+              imageSrc: "https://img.b2bpic.net/free-photo/modern-luxury-bedroom-suite-bathroom_105762-1791.jpg",
+              imageAlt: "modern luxury bedroom suite and bathroom"
+            },
+            {
+              name: "On-site dining",
+              price: "On site",
+              description: "Local and international dishes served daily.",
+              imageSrc: "https://img.b2bpic.net/free-photo/life-style_1122-1851.jpg",
+              imageAlt: "life style"
+            },
+            {
+              name: "Quiet lounge",
+              price: "Included",
+              description: "A calm indoor space to sit and reflect.",
+              imageSrc: "https://img.b2bpic.net/free-photo/relax-sofa-window_1150-12924.jpg",
+              imageAlt: "relax sofa and window"
+            },
+            {
+              name: "Free Wi-Fi",
+              price: "Complimentary",
+              description: "Stay in touch with family back home.",
+              imageSrc: "https://img.b2bpic.net/free-photo/glass-orange-juice-desktop-near-laptop-morning_169016-24917.jpg",
+              imageAlt: "A glass of orange juice on the desktop near the laptop in the morning"
+            },
+            {
+              name: "Prayer areas",
+              price: "Included",
+              description: "Dedicated spaces set aside for daily prayers.",
+              imageSrc: "https://img.b2bpic.net/free-photo/ramadan-celebration-digital-art_23-2151358100.jpg",
+              imageAlt: "Ramadan celebration digital art"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="pricing" data-webild-section="PricingFramedSlider" data-webild-section-id="PricingFramedSlider-1" data-section="pricing">
+        <PricingFramedSlider
+          title="Makkah guest rooms"
+          script="rest"
+          items={[
+            {
+              name: "Double Room",
+              price: "By quote",
+              period: "per night",
+              description: "A quiet room for two with soft bedding, air conditioning, and easy rest between prayers.",
+              specs: [
+                {
+                  label: "Guests",
+                  value: "2"
+                },
+                {
+                  label: "Beds",
+                  value: "1 king bed"
+                },
+                {
+                  label: "Bath",
+                  value: "Private"
+                }
+              ],
+              imageSrc: "https://img.b2bpic.net/free-photo/high-angle-shot-bedroom-with-interior-stuff-beige-tones_181624-33128.jpg",
+              imageAlt: "High angle shot of a bedroom with interior stuff in beige tones",
+              cta: {
+                text: "Send inquiry",
+                href: "#contact-visit-arch"
+              }
+            },
+            {
+              name: "Triple Room",
+              price: "By quote",
+              period: "per night",
+              description: "Comfortable space for three pilgrims with separate beds, calm lighting, and room for luggage.",
+              specs: [
+                {
+                  label: "Guests",
+                  value: "3"
+                },
+                {
+                  label: "Beds",
+                  value: "3 single beds"
+                },
+                {
+                  label: "Bath",
+                  value: "Private"
+                }
+              ],
+              imageSrc: "https://img.b2bpic.net/free-photo/pillow-bed_1203-3751.jpg",
+              imageAlt: "Pillow on bed",
+              cta: {
+                text: "Ask about room",
+                href: "#contact-visit-arch"
+              }
+            },
+            {
+              name: "Family Suite",
+              price: "By quote",
+              period: "per night",
+              description: "Generous suite for families with a sitting area, extra storage, and peaceful sleep together.",
+              specs: [
+                {
+                  label: "Guests",
+                  value: "4 to 5"
+                },
+                {
+                  label: "Beds",
+                  value: "King and twins"
+                },
+                {
+                  label: "Bath",
+                  value: "Private"
+                }
+              ],
+              imageSrc: "https://img.b2bpic.net/free-photo/elephant-towel_1203-7366.jpg",
+              imageAlt: "towels folded into elephant shapes",
+              cta: {
+                text: "Request rates",
+                href: "#contact-visit-arch"
+              }
+            }
+          ]}
+        />
+      </div>
+
+      <div id="testimonial" data-webild-section="TestimonialPhotoQuote" data-webild-section-id="TestimonialPhotoQuote-1" data-section="testimonial" data-scene>
+        <TestimonialPhotoQuote
+          items={[
+            {
+              quote: "The staff was welcoming throughout our stay, and being close to the Haram made daily prayers much easier.",
+              name: "Chloe Sullivan",
+              role: "Umrah guest"
+            },
+            {
+              quote: "Our room on Ibrahim Al Khalil felt quiet and clean, and reception welcomed us smoothly upon arrival.",
+              name: "James Reid",
+              role: "Pilgrim and family guest"
+            }
+          ]}
+          imageSrc="https://img.b2bpic.net/free-photo/luxury-bedroom-interior-with-rich-furniture-scenic-view-from-walkout-deck_1258-111480.jpg"
+          imageAlt="Luxury bedroom interior with rich furniture and scenic view from walkout deck"
+          ariaLabel="Guest reviews"
+        />
+      </div>
+
+      <div id="faq-plus-accordion" data-webild-section="FaqPlusAccordion" data-webild-section-id="FaqPlusAccordion-1" data-section="faq-plus-accordion">
+        <FaqPlusAccordion
+          title="Common stay questions"
+          script="Before you inquire"
+          items={[
+            {
+              title: "What is the check-in time?",
+              description: "Standard check-in starts at 3:00 PM."
+            },
+            {
+              title: "Is breakfast included?",
+              description: "Yes, breakfast options are available for all guests."
+            },
+            {
+              title: "Are prayer areas available?",
+              description: "Yes, we have dedicated spaces for prayer inside the hotel."
+            },
+            {
+              title: "How do I request a stay?",
+              description: "Send your travel dates and guest count through the contact form below, and our team will reply with details for your stay."
+            },
+            {
+              title: "Can families or groups stay?",
+              description: "Yes, share your party size and room preferences in your inquiry so our team can assist with suitable arrangements."
+            }
+          ]}
+          cta={{
+            text: "Send an inquiry",
+            href: "#contact-visit-arch"
+          }}
+        />
+      </div>
+
+      <div id="contact-visit-arch" data-webild-section="ContactVisitArch" data-webild-section-id="ContactVisitArch-1" data-section="contact-visit-arch">
+        <ContactVisitArch
+          title="Plan your stay"
+          script="welcome"
+          openTitle="Find us in Makkah"
+          nameLabel="Full name"
+          emailLabel="Email address"
+          dayLabel="Day"
+          timeLabel="Time"
+          messageLabel="Your stay inquiry"
+          submitText="Send an inquiry"
+          sentText="Thank you, we will reply soon"
+          sendingText="Sending..."
+          errorText="Not sent, please try again"
+          address="CR49+H5P, Ibrahim Al Khalil, Jarham, Makkah 24233"
+          phone=""
+          email=""
+          hours={[]}
+          askTime={false}
+        />
+      </div>
+    </>
+  );
+}
