@@ -7,6 +7,7 @@ import EraTitle from "@/components/kit/EraTitle";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 import { directionsHref, emailHref, filledHours, phoneHref, todayKey, type VisitDetails } from "@/components/kit/visitDetails";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -103,9 +104,12 @@ const ContactVisitArch = ({
               <textarea id={`${uid}-message`} name="message" required={!askTime} rows={askTime ? 2 : 3} className="w-full min-w-0 resize-none border-0 border-b border-secondary-foreground/40 bg-transparent py-2 text-[length:var(--text-body-lg)] leading-[1.5] outline-none transition-colors duration-300 focus:border-secondary-foreground" />
             </div>
             <div className={cn("pt-1 sm:col-span-2", !arch && "flex justify-center")}>
-              <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-12 w-full max-w-full whitespace-normal disabled:cursor-default sm:w-auto">
-                <p className="btn-label">{form.sent ? sentText : form.sending ? sendingText : form.failed ? errorText : submitText}</p>
-              </button>
+              <ButtonArrow
+                type="submit"
+                disabled={form.sent || form.sending}
+                text={form.sent ? sentText : form.sending ? sendingText : form.failed ? errorText : submitText}
+                className="min-h-12 w-full max-w-full sm:w-auto"
+              />
               <p role="status" className="sr-only">{form.sent ? sentText : form.failed ? errorText : ""}</p>
             </div>
           </motion.form>

@@ -6,6 +6,7 @@ import EraTitle from "@/components/kit/EraTitle";
 import { MotionMedia } from "@/components/kit/Media";
 import ShopAction from "@/components/kit/ShopAction";
 import { useImageReady, useKitMotion } from "@/components/kit/kitMotion";
+import { buttonArrowBaseClasses, ButtonArrowContent } from "@/components/buttons/ButtonArrow";
 
 type ShopItem = {
   id?: string;
@@ -112,11 +113,17 @@ const NicheCard = ({ item, index, width, buyText, soldOutText }: NicheCardProps)
                     buy
                     label={`${label}: ${item.name}`}
                     className={cn(
-                      "btn-primary max-w-full whitespace-normal px-[clamp(0.625rem,8cqi,1.75rem)]",
-                      item.soldOut && "cursor-default border-card-foreground/40 bg-transparent text-card-foreground/80 before:hidden hover:border-card-foreground/40 hover:text-card-foreground/80",
+                      buttonArrowBaseClasses,
+                      "max-w-full gap-2 bg-primary pl-3.5 pr-2 text-primary-foreground sm:gap-3 sm:pl-5 sm:pr-3",
+                      item.soldOut && "cursor-default border border-card-foreground/40 bg-transparent text-card-foreground/80",
                     )}
                   >
-                    <p className="btn-label">{label}</p>
+                    <ButtonArrowContent
+                      text={label}
+                      variant="primary"
+                      disabled={item.soldOut}
+                      badgeClassName={cn(item.soldOut && "bg-card-foreground/20 text-card-foreground/80")}
+                    />
                   </ShopAction>
                 )}
               </div>

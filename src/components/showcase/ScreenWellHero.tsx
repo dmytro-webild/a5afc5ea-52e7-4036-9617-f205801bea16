@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -9,6 +9,7 @@ import { canUseWebGL, createRenderer, releaseRenderer } from "@/components/kit/w
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
 import { resolveColor } from "@/components/showcase/resolveColor";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -136,11 +137,6 @@ const ScreenWellHero = ({
   const reduce = useReducedMotion();
   const [webglReady] = useState(() => canUseWebGL());
 
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 180, damping: 18 });
-  const sy = useSpring(my, { stiffness: 180, damping: 18 });
-
   const words = title.split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${138 / longest}vw`, "--fit-lg": `${58 / longest}vw` } as CSSProperties;
@@ -149,17 +145,6 @@ const ScreenWellHero = ({
   const scriptDelay = start + words.join("").length * 0.025 + 0.25;
   const restDelay = scriptDelay + 0.18;
   const ticker = marquee.length ? marquee : [];
-
-  const pull = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (reduce) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left - r.width / 2) * 0.3);
-    my.set((e.clientY - r.top - r.height / 2) * 0.3);
-  };
-  const release = () => {
-    mx.set(0);
-    my.set(0);
-  };
 
   useEffect(() => {
     const host = canvasHostRef.current;
@@ -614,34 +599,14 @@ ${waveGlsl}`)
           )}
 
           {cta && (
-            <motion.a
-              href={cta.href}
-              onMouseMove={pull}
-              onMouseLeave={release}
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: EASE_OUT, delay: restDelay + 0.1 }}
-              style={{ x: sx, y: sy }}
-              className="pointer-events-auto group relative mt-[clamp(1.25rem,3.5vh,2.25rem)] flex size-[7rem] items-center justify-center rounded-full text-deep-foreground"
+              className="pointer-events-auto mt-[clamp(1.5rem,4vh,2.5rem)]"
             >
-              <svg viewBox="0 0 112 112" fill="none" className="absolute inset-0 size-full -rotate-90">
-                <circle cx="56" cy="56" r="55" stroke="currentColor" strokeOpacity={0.4} strokeWidth={1} />
-                <circle
-                  cx="56"
-                  cy="56"
-                  r="55"
-                  stroke="currentColor"
-                  strokeWidth={1}
-                  pathLength={1}
-                  strokeDasharray="1"
-                  strokeDashoffset="1"
-                  className="transition-[stroke-dashoffset] duration-[var(--dur-slow)] ease-[var(--ease-in-out)] group-hover:[stroke-dashoffset:0] group-focus-visible:[stroke-dashoffset:0]"
-                />
-              </svg>
-              <p className="relative max-w-[5rem] text-center text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)]">
-                {cta.text}
-              </p>
-            </motion.a>
+              <ButtonArrow text={cta.text} href={cta.href} variant="secondary" />
+            </motion.div>
           )}
         </div>
       </div>

@@ -6,6 +6,7 @@ import useOverPhoto from "@/components/kit/useOverPhoto";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import useScrollHide from "@/components/kit/useScrollHide";
 import { heroHoldsForMedia, useMediaHold } from "@/components/kit/mediaGate";
+import ButtonArrow from "@/components/buttons/ButtonArrow";
 
 type NavItem = { name: string; href: string };
 
@@ -96,9 +97,12 @@ const NavbarSealCornerMedia = ({
 
         <div className={`pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem] ${slide}`}>
           {cta && (
-            <a href={cta.href} className="flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70">
-              {cta.text}
-            </a>
+            <ButtonArrow
+              href={cta.href}
+              text={cta.text}
+              variant="difference"
+              className="h-[2.75rem] min-h-0 gap-2.5 pl-4 pr-2.5 tracking-[var(--label-tracking)] sm:gap-3 sm:pl-5"
+            />
           )}
           {navItems.length > 0 && (
             <button
@@ -162,9 +166,7 @@ const NavbarSealCornerMedia = ({
             </ul>
             {cta && (
               <div className="mt-auto flex justify-center pt-[2rem]">
-                <a href={cta.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
-                  <p className="btn-label">{cta.text}</p>
-                </a>
+                <ButtonArrow href={cta.href} text={cta.text} variant="secondary" onClick={() => setOpen(false)} className="w-full" />
               </div>
             )}
           </motion.div>
