@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import HeroArchPosterModel from "@/components/sections/hero/HeroArchPosterModel";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import FeaturesModelFlightEra from "@/components/sections/features/FeaturesModelFlightEra";
 import AboutArchCurveEra from "@/components/sections/about/AboutArchCurveEra";
 import ProductShopNiche from "@/components/sections/product/ProductShopNiche";
@@ -10,11 +10,47 @@ import ContactVisitArch from "@/components/sections/contact/ContactVisitArch";
 
 const Custom3d = lazy(() => import("@/components/custom/Custom3d").then((m) => ({ default: m.Custom3d })));
 
+const HERO_TUNNEL_SCREENS = [
+  {
+    src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208415-v2qets2l.png",
+    alt: "Double room at Manasek Al Bait Hotel with a double bed, white linens, wardrobe, air conditioning, mini fridge with kettle, and wall-mounted TV"
+  },
+  {
+    src: "https://img.b2bpic.net/free-photo/timelapse-shot-lights-italy-venice-canals-night-time_181624-9788.jpg",
+    alt: "mosque at dusk"
+  },
+  {
+    src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208413-djpm8zbx.png",
+    alt: "Triple room at Manasek Al Bait Hotel with three single beds, dark wood and grey padded headboard panels, wall sconces, and patterned navy carpet"
+  },
+  {
+    src: "https://img.b2bpic.net/free-photo/view-famous-grand-mosque-abu-dhabi-by-night-uae_268835-1071.jpg",
+    alt: "grand mosque courtyard minarets night"
+  },
+  {
+    src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208416-bc2xhlc8.png",
+    alt: "Quadruple room at Manasek Al Bait Hotel with four single beds dressed in white linens and sage green runners, rolled towels, slippers, and grey curtains"
+  },
+  {
+    src: "https://img.b2bpic.net/free-photo/bangkok-thailand-august-12-2016-beautiful-luxury-bedroom-int_1203-2347.jpg",
+    alt: "Makkah skyline and clock tower near the Haram at sunset"
+  },
+  {
+    src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png",
+    alt: "Quintuple room at Manasek Al Bait Hotel with five single beds, padded grey and dark wood headboard with recessed lighting, and patterned carpet"
+  },
+  {
+    src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208419-214cy4np.png",
+    alt: "Guest room interior at Manasek Al Bait Hotel"
+  }
+];
+
 export default function HomePage() {
   return (
     <>
-      <div id="hero" data-webild-section="HeroArchPosterModel" data-webild-section-id="HeroArchPosterModel-1" data-section="hero" className="contents" data-scene>
-        <HeroArchPosterModel
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero">
+        <ScreenWellHero
+          screens={HERO_TUNNEL_SCREENS}
           title="Manasek Al Bait"
           script="Makkah"
           labelLeft="Ibrahim Al Khalil"
@@ -24,20 +60,17 @@ export default function HomePage() {
             "Near Haram",
             "Quiet rooms"
           ]}
-          imageSrc="https://img.b2bpic.net/free-photo/bangkok-thailand-august-12-2016-beautiful-luxury-bedroom-int_1203-2347.jpg"
-          imageAlt="modern luxury hotel bedroom interior"
           cta={{
             text: "Send an inquiry",
             href: "#contact-visit-arch"
           }}
-          media="model"
-          modelNode={<Custom3d />}
         />
       </div>
 
       <div id="flight" data-webild-section="FeaturesModelFlightEra" data-webild-section-id="FeaturesModelFlightEra-1" data-section="flight">
         <FeaturesModelFlightEra
           ariaLabel="Why Manasek Al Bait Hotel"
+          modelNode={<Custom3d />}
           items={[
             {
               side: "right",

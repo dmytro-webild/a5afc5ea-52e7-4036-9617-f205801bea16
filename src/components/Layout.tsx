@@ -8,6 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarSealCornerMedia
           brand="Manasek Al Bait Hotel"
+          delay={0}
           cta={{
             text: "Send an inquiry",
             href: "#contact-visit-arch"
