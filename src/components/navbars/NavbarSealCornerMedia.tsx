@@ -57,7 +57,7 @@ const NavbarSealCornerMedia = ({
       {logoSrc && (
         <motion.a
           ref={logoRef}
-          href="#"
+          href="#hero"
           aria-label={brand}
           initial={reduce || !delay ? false : { opacity: 0 }}
           animate={{ opacity: shown || reduce ? 1 : 0 }}
@@ -75,7 +75,7 @@ const NavbarSealCornerMedia = ({
         className="pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference"
       >
         {!logoSrc && (
-          <a href="#" aria-label={brand} className={`pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem] ${slide}`}>
+          <a href="#hero" aria-label={brand} className={`pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem] ${slide}`}>
             <svg viewBox="0 0 100 100" fill="none" className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none">
               <defs>
                 <path id={ringId} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
@@ -96,6 +96,20 @@ const NavbarSealCornerMedia = ({
         )}
 
         <div className={`pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem] ${slide}`}>
+          {navItems.length > 0 && (
+            <ul className="mr-4 hidden items-center gap-6 xl:flex">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="whitespace-nowrap text-[length:var(--text-label)] font-medium uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-65"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           {cta && (
             <ButtonArrow
               href={cta.href}
@@ -110,7 +124,7 @@ const NavbarSealCornerMedia = ({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen((v) => !v)}
-              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current lg:hidden"
+              className="flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current xl:hidden"
             >
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
               <div aria-hidden="true" className="h-px w-[1rem] bg-current" />
@@ -138,7 +152,7 @@ const NavbarSealCornerMedia = ({
             animate={reduce ? { opacity: 1 } : { clipPath: "inset(0% 0% 0% 0% round 0 0 0vw 0vw)" }}
             exit={reduce ? { opacity: 0 } : { clipPath: "inset(0% 0% 100% 0% round 0 0 50vw 50vw)" }}
             transition={{ duration: 0.8, ease: [0.75, 0, 0.25, 1] }}
-            className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground lg:hidden"
+            className="fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground xl:hidden"
           >
             <div className="flex justify-end">
               <button type="button" onClick={() => setOpen(false)} aria-label={closeText} className="flex size-[2.75rem] items-center justify-center rounded-full border border-current">

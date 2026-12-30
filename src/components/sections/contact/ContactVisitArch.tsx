@@ -135,18 +135,18 @@ const ContactVisitArch = ({
                 <div className="mt-4 h-12 w-px">
                   <DrawOnScroll d="M0.5 0 V48" viewBox="0 0 1 48" strokeWidth={1} className="h-12 text-current opacity-60" />
                 </div>
+                {openTitle && (
+                  <h3 className="mt-5 max-w-full text-balance text-[length:var(--text-h2)] leading-[0.95] [overflow-wrap:break-word]">{openTitle}</h3>
+                )}
                 {rows.length > 0 && (
-                  <>
-                    <h3 className="mt-5 max-w-full text-balance text-[length:var(--text-h2)] leading-[0.95] [overflow-wrap:break-word]">{openTitle}</h3>
-                    <ul className={cn("mt-[clamp(1.75rem,3vw,2.5rem)] flex w-full flex-col", compact ? "border-t border-deep-foreground/20" : "gap-[clamp(1.1rem,1.8vw,1.5rem)]")}>
-                      {rows.map((row, index) => (
-                        <li key={index} className={cn("flex min-w-0", compact ? "flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-deep-foreground/20 py-2.5 text-left" : "flex-col items-center gap-1.5")}>
-                          <p className="text-[length:var(--text-label)] font-semibold uppercase leading-[1.4] tracking-[var(--label-tracking)] text-deep-foreground/75">{row.day}</p>
-                          <p className={cn("text-balance uppercase leading-[1.05] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", compact ? "text-[length:var(--text-body-lg)]" : "text-[length:var(--text-h3)]")}>{row.hours}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
+                  <ul className={cn("mt-[clamp(1.75rem,3vw,2.5rem)] flex w-full flex-col", compact ? "border-t border-deep-foreground/20" : "gap-[clamp(1.1rem,1.8vw,1.5rem)]")}>
+                    {rows.map((row, index) => (
+                      <li key={index} className={cn("flex min-w-0", compact ? "flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-deep-foreground/20 py-2.5 text-left" : "flex-col items-center gap-1.5")}>
+                        <p className="text-[length:var(--text-label)] font-semibold uppercase leading-[1.4] tracking-[var(--label-tracking)] text-deep-foreground/75">{row.day}</p>
+                        <p className={cn("text-balance uppercase leading-[1.05] tabular-nums [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]", compact ? "text-[length:var(--text-body-lg)]" : "text-[length:var(--text-h3)]")}>{row.hours}</p>
+                      </li>
+                    ))}
+                  </ul>
                 )}
                 {rows.length > 0 && hasWays && (
                   <div className="my-[clamp(1.25rem,2vw,1.75rem)] h-10 w-px">
@@ -161,9 +161,14 @@ const ContactVisitArch = ({
                       </a>
                     )}
                     {address.trim() && (
-                      <a href={directionsHref(address)} target="_blank" rel="noopener noreferrer" className="max-w-[20rem] transition-opacity duration-300 hover:opacity-75">
-                        <p className="text-balance text-[length:var(--text-body)] leading-[1.5] text-deep-foreground/85 [overflow-wrap:anywhere]">{address}</p>
-                      </a>
+                      <>
+                        <a href={directionsHref(address)} target="_blank" rel="noopener noreferrer" className="max-w-[20rem] transition-opacity duration-300 hover:opacity-75">
+                          <p className="text-balance text-[length:var(--text-body)] leading-[1.5] text-deep-foreground/85 [overflow-wrap:anywhere]">{address}</p>
+                        </a>
+                        <a href={directionsHref(address)} target="_blank" rel="noopener noreferrer" className="btn-link mt-2 text-deep-foreground">
+                          Open in Google Maps
+                        </a>
+                      </>
                     )}
                     {email.trim() && (
                       <a href={emailHref(email)} className="max-w-full border-b border-deep-foreground/50 pb-1 transition-colors duration-300 hover:border-deep-foreground">

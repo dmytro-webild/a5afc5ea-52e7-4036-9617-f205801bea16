@@ -114,7 +114,7 @@ const PricingFramedSlider = ({
                       )}
                       <h3 className="order-2 text-center text-[length:var(--text-h1)] [overflow-wrap:anywhere] lg:order-4 lg:col-span-3">{item.name}</h3>
                       {item.specs && item.specs.length > 0 && (
-                        <dl className="order-3 grid grid-cols-2 gap-x-[var(--gap)] gap-y-6 lg:order-1 lg:grid-cols-1 lg:justify-items-end lg:text-right">
+                        <dl className="order-3 grid grid-cols-3 justify-items-center gap-x-[var(--gap)] gap-y-6 text-center lg:order-1 lg:grid-cols-1 lg:justify-items-end lg:text-right">
                           {item.specs.map((spec, s) => (
                             <div key={s} className="flex flex-col gap-1.5">
                               <dt className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{spec.label}</dt>
@@ -123,7 +123,7 @@ const PricingFramedSlider = ({
                           ))}
                         </dl>
                       )}
-                      <div className="order-4 flex flex-col items-start gap-4 lg:order-3">
+                      <div className="order-4 flex flex-col items-center gap-4 text-center lg:order-3 lg:items-start lg:text-left">
                         <div className="flex items-baseline gap-3">
                           <p className="text-[length:var(--text-h1)] leading-none [font-family:var(--font-heading)]">{item.price}</p>
                           {item.period && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{item.period}</p>}
