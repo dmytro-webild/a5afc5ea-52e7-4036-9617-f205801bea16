@@ -42,7 +42,7 @@ export function ButtonArrowContent({
         className={cn(
           "min-w-0 whitespace-normal text-center",
           !disabled &&
-            "md:transition-transform md:duration-300 md:ease-out md:group-hover:translate-x-2 md:group-focus-visible:translate-x-2",
+            "md:transition-transform md:duration-300 md:ease-out md:group-hover:translate-x-2 rtl:md:group-hover:-translate-x-2 md:group-focus-visible:translate-x-2 rtl:md:group-focus-visible:-translate-x-2",
           labelClassName,
         )}
       >
@@ -60,7 +60,7 @@ export function ButtonArrowContent({
       >
         <ArrowRight
           className={cn(
-            "size-3",
+            "size-3 rtl:rotate-180",
             !disabled &&
               "md:transition-opacity md:duration-700 md:group-hover:opacity-0 md:group-focus-visible:opacity-0",
           )}

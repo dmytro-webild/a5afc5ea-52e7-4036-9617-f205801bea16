@@ -26,14 +26,14 @@ const FeaturesModelFlightEra = ({ items, modelNode, ariaLabel = "Why stay with u
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, amount: 0.02, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className={cn("relative z-20 w-full text-center lg:w-[40%] lg:text-left xl:w-[36%]", item.side === "right" && "lg:ml-auto")}
+            className={cn("relative z-20 w-full text-center lg:w-[40%] lg:text-start xl:w-[36%]", item.side === "right" && "lg:ms-auto")}
           >
             <div className="flex flex-col items-center gap-6 lg:items-start">
               {item.label && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]">{item.label}</p>}
-              <div className="w-max max-w-full lg:[&>div]:items-start lg:[&>div]:text-left">
+              <div className="w-max max-w-full lg:[&>div]:items-start lg:[&>div]:text-start">
                 <EraTitle text={item.title} align="center" className="max-w-[9em] text-balance text-[length:min(var(--text-h2),4.4vw)] uppercase leading-[1.05] text-primary max-lg:text-[length:var(--text-h2)]" />
               </div>
-              {item.description && <p className="mx-auto max-w-[26rem] text-balance text-center text-[length:var(--text-body)] leading-[1.55] lg:mx-0 lg:text-left">{item.description}</p>}
+              {item.description && <p className="mx-auto max-w-[26rem] text-balance text-center text-[length:var(--text-body)] leading-[1.55] lg:mx-0 lg:text-start">{item.description}</p>}
             </div>
           </motion.div>
         </div>

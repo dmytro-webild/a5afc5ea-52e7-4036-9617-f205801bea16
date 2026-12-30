@@ -18,6 +18,8 @@ type AboutArchCurveEraProps = {
   description?: string;
   note?: string;
   items?: Slide[];
+  prevPhotoLabel?: string;
+  nextPhotoLabel?: string;
   className?: string;
 };
 
@@ -35,9 +37,12 @@ const AboutArchCurveEra = ({
     { imageSrc: px(9500327), imageAlt: "Bay with white houses and boats" },
     { imageSrc: px(31711941), imageAlt: "White terraces above the sea" },
   ],
+  prevPhotoLabel = "Previous photo",
+  nextPhotoLabel = "Next photo",
   className,
 }: AboutArchCurveEraProps) => {
   const reduce = useReducedMotion();
+  const hasArabicScript = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(title);
   const sectionRef = useRef<HTMLElement>(null);
   usePreloadImages(sectionRef, "200%");
   const photoRef = useRef<HTMLDivElement>(null);
@@ -69,11 +74,12 @@ const AboutArchCurveEra = ({
             </defs>
             <motion.text
               fill="currentColor"
-              fontSize={54}
+              fontSize={hasArabicScript ? 58 : 54}
               textAnchor="middle"
+              direction={hasArabicScript ? "rtl" : "ltr"}
               className="uppercase [font-family:var(--font-heading)]"
-              initial={reduce ? false : { letterSpacing: "0em" }}
-              whileInView={{ letterSpacing: "0.35em" }}
+              initial={reduce || hasArabicScript ? false : { letterSpacing: "0em" }}
+              whileInView={hasArabicScript ? undefined : { letterSpacing: "0.35em" }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 2.2, ease: EASE }}
             >
@@ -143,11 +149,11 @@ const AboutArchCurveEra = ({
           <div className="mt-6 flex items-center gap-6">
             <button
               type="button"
-              aria-label="Previous photo"
+              aria-label={prevPhotoLabel}
               onClick={() => go(-1)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-current/40 transition-colors duration-300 hover:border-current"
             >
-              <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4 rtl:rotate-180" aria-hidden="true">
                 <path d="M10 3 5 8l5 5" stroke="currentColor" strokeWidth={1} />
               </svg>
             </button>
@@ -159,18 +165,18 @@ const AboutArchCurveEra = ({
                   initial={reduce ? false : { scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: reduce ? 0 : 5, ease: "linear" }}
-                  className="h-px w-full origin-left bg-current"
+                  className="h-px w-full origin-left bg-current rtl:origin-right"
                 />
               </div>
               <p aria-hidden="true" className="text-[length:var(--text-label)] font-semibold tabular-nums">{count}</p>
             </div>
             <button
               type="button"
-              aria-label="Next photo"
+              aria-label={nextPhotoLabel}
               onClick={() => go(1)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-current/40 transition-colors duration-300 hover:border-current"
             >
-              <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4 rtl:rotate-180" aria-hidden="true">
                 <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth={1} />
               </svg>
             </button>

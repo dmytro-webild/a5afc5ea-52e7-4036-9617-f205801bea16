@@ -1,82 +1,81 @@
 import { Outlet } from "react-router-dom";
 import NavbarSealCornerMedia from "@/components/navbars/NavbarSealCornerMedia";
 import FooterPlumPhone from "@/components/sections/footer/FooterPlumPhone";
+import { useLanguage } from "@/context/useLanguage";
+
+const LOGO_SRC =
+  "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798669480518-2f2pnsx2.jpg";
 
 export default function Layout() {
+  const { copy, language, setLanguage, languages } = useLanguage();
+
   return (
-    <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="outline" data-card="frame" data-pattern="none">
-      <header data-webild-section="Header">
+    <div
+      data-button="outline"
+      data-card="frame"
+      data-pattern="none"
+      className="relative flex min-h-svh flex-col overflow-x-clip bg-background text-foreground"
+    >
+      <header>
         <NavbarSealCornerMedia
-          brand="Manasek Al Bait Hotel"
-          delay={0}
+          brand={copy.nav.brand}
           navItems={[
-            { name: "About", href: "#about" },
-            { name: "Amenities", href: "#product-shop-niche" },
-            { name: "Rooms", href: "#pricing" },
-            { name: "Reviews", href: "#testimonial" },
-            { name: "FAQ", href: "#faq-plus-accordion" },
-            { name: "Contact", href: "#contact-visit-arch" }
+            { name: copy.nav.links.about, href: "#about" },
+            { name: copy.nav.links.amenities, href: "#product-shop-niche" },
+            { name: copy.nav.links.rooms, href: "#pricing" },
+            { name: copy.nav.links.reviews, href: "#testimonial" },
+            { name: copy.nav.links.faq, href: "#faq-plus-accordion" },
+            { name: copy.nav.links.contact, href: "#contact-visit-arch" },
           ]}
-          cta={{
-            text: "Send an inquiry",
-            href: "#contact-visit-arch"
+          cta={{ text: copy.nav.ctaText, href: "#contact-visit-arch" }}
+          menuText={copy.nav.menuText}
+          closeText={copy.nav.closeText}
+          delay={0}
+          logoSrc={LOGO_SRC}
+          languageSwitcher={{
+            languages,
+            activeLanguage: language,
+            onSelect: setLanguage,
+            ariaLabel: copy.nav.languageLabel,
           }}
-          logoSrc="https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798669480518-2f2pnsx2.jpg"
         />
       </header>
-      <main className="flex-grow" data-button="outline" data-card="frame" data-pattern="none">
+      <main className="flex-grow">
         <Outlet />
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterPlumPhone
-          brand="Manasek Al Bait Hotel"
           phone=""
           email=""
-          address={[
-            "CR49+H5P",
-            "Ibrahim Al Khalil",
-            "Jarham",
-            "Makkah 24233"
-          ]}
+          address={["CR49+H5P, Ibrahim Al Khalil", "Jarham, Makkah 24233"]}
           columns={[
             {
-              title: "Hotel",
+              title: copy.footer.hotelColumnTitle,
               links: [
-                {
-                  text: "About",
-                  href: "#about"
-                },
-                {
-                  text: "Amenities",
-                  href: "#product-shop-niche"
-                },
-                {
-                  text: "Rooms",
-                  href: "#pricing"
-                }
-              ]
+                { text: copy.nav.links.about, href: "#about" },
+                { text: copy.nav.links.amenities, href: "#product-shop-niche" },
+                { text: copy.nav.links.rooms, href: "#pricing" },
+              ],
             },
             {
-              title: "Guest Info",
+              title: copy.footer.guestInfoColumnTitle,
               links: [
-                {
-                  text: "Reviews",
-                  href: "#testimonial"
-                },
-                {
-                  text: "Stay questions",
-                  href: "#faq-plus-accordion"
-                },
-                {
-                  text: "Send an inquiry",
-                  href: "#contact-visit-arch"
-                }
-              ]
-            }
+                { text: copy.nav.links.reviews, href: "#testimonial" },
+                { text: copy.footer.stayQuestionsText, href: "#faq-plus-accordion" },
+                { text: copy.footer.sendInquiryText, href: "#contact-visit-arch" },
+              ],
+            },
           ]}
-          legal="© 2026 Manasek Al Bait Hotel. All rights reserved."
-          toTopText="To top"
-          logoSrc="https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798669480518-2f2pnsx2.jpg"
+          brand={copy.nav.brand}
+          legal={copy.footer.legal}
+          toTopText={copy.footer.toTopText}
+          logoSrc={LOGO_SRC}
+          languageSwitcher={{
+            heading: copy.footer.languageHeading,
+            languages,
+            activeLanguage: language,
+            onSelect: setLanguage,
+          }}
         />
       </footer>
     </div>

@@ -2,11 +2,19 @@ import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { mailHref, telHref } from "@/components/kit/contactHref";
+import type { LanguageCode, LanguageMeta } from "@/i18n/translations";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type FooterLink = { text: string; href: string };
 type FooterColumn = { title: string; links: FooterLink[] };
+
+type FooterLanguageSwitcher = {
+  heading: string;
+  languages: LanguageMeta[];
+  activeLanguage: LanguageCode;
+  onSelect: (code: LanguageCode) => void;
+};
 
 type FooterPlumPhoneProps = {
   phone?: string;
@@ -19,6 +27,7 @@ type FooterPlumPhoneProps = {
   toTopText?: string;
   ariaLabel?: string;
   className?: string;
+  languageSwitcher?: FooterLanguageSwitcher;
 };
 
 const defaultColumns: FooterColumn[] = [
@@ -40,6 +49,7 @@ const FooterPlumPhone = ({
   toTopText = "To top",
   ariaLabel,
   className,
+  languageSwitcher,
 }: FooterPlumPhoneProps) => {
   const reduce = useReducedMotion();
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -86,9 +96,9 @@ const FooterPlumPhone = ({
           </a>
         )}
         {address.length > 0 && (
-          <div className="mt-6 flex flex-col gap-1">
+          <div dir="ltr" className="mt-6 flex flex-col gap-1">
             {address.map((line, index) => (
-              <p key={index} className="text-[length:var(--text-small)] leading-[1.5] opacity-80">
+              <p key={`${line}-${index}`} className="text-[length:var(--text-small)] leading-[1.5] opacity-80">
                 {line}
               </p>
             ))}
@@ -96,7 +106,37 @@ const FooterPlumPhone = ({
         )}
       </div>
 
-      <div className="mx-auto mt-[var(--section-space)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]">
+      {languageSwitcher && (
+        <div className="mx-auto mt-[clamp(2.5rem,5vw,4rem)] flex w-[var(--container)] flex-col items-center gap-3 border-t border-deep-foreground/15 pt-[1.5rem] sm:flex-row sm:justify-between">
+          <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70">
+            {languageSwitcher.heading}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 sm:justify-end">
+            {languageSwitcher.languages.map((lang) => {
+              const selected = lang.code === languageSwitcher.activeLanguage;
+              return (
+                <button
+                  key={lang.code}
+                  type="button"
+                  dir={lang.dir}
+                  aria-pressed={selected}
+                  onClick={() => languageSwitcher.onSelect(lang.code)}
+                  className={cn(
+                    "cursor-pointer rounded-full border px-3.5 py-1.5 text-[length:var(--text-small)] font-medium transition-colors duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-current",
+                    selected
+                      ? "border-secondary bg-secondary text-secondary-foreground"
+                      : "border-deep-foreground/25 text-deep-foreground opacity-80 hover:border-deep-foreground hover:opacity-100",
+                  )}
+                >
+                  {lang.nativeName}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="mx-auto mt-[clamp(2rem,4vw,3rem)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           {columns.length > 0 && (
             <div className="grid grid-cols-2 gap-x-[var(--gap)] gap-y-8 lg:flex lg:gap-[clamp(2rem,5vw,5rem)]">

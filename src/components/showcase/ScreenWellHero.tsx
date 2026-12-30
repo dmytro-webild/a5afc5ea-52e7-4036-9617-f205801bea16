@@ -138,11 +138,12 @@ const ScreenWellHero = ({
   const [webglReady] = useState(() => canUseWebGL());
 
   const words = title.split(/\s+/).filter(Boolean);
+  const hasArabicScript = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(title + (script ?? ""));
   const longest = Math.max(1, ...words.map((w) => w.length));
   const fit = { "--fit": `${138 / longest}vw`, "--fit-lg": `${58 / longest}vw` } as CSSProperties;
   const offsets = words.map((_, wi) => words.slice(0, wi).join("").length);
   const start = 0.15;
-  const scriptDelay = start + words.join("").length * 0.025 + 0.25;
+  const scriptDelay = hasArabicScript ? start + words.length * 0.1 + 0.25 : start + words.join("").length * 0.025 + 0.25;
   const restDelay = scriptDelay + 0.18;
   const ticker = marquee.length ? marquee : [];
 
@@ -539,36 +540,70 @@ ${waveGlsl}`)
           <div className="relative mt-[clamp(1.25rem,3vh,2rem)] flex flex-col items-center">
             <h1
               aria-label={title}
-              style={fit}
-              className="w-min text-center font-[family-name:var(--font-heading)] text-[length:min(22vw,var(--fit))] uppercase leading-[0.86] tracking-[var(--heading-tracking)] text-deep-foreground lg:text-[length:min(var(--text-display),var(--fit-lg))]"
+              style={hasArabicScript ? undefined : fit}
+              className={cn(
+                "text-center font-[family-name:var(--font-heading)] tracking-[var(--heading-tracking)] text-deep-foreground",
+                hasArabicScript
+                  ? "max-w-[90vw] text-[length:clamp(3.25rem,12vw,7.5rem)] leading-[1.2] normal-case"
+                  : "w-min text-[length:min(22vw,var(--fit))] uppercase leading-[0.86] lg:text-[length:min(var(--text-display),var(--fit-lg))]",
+              )}
             >
               <div aria-hidden="true">
-                {words.flatMap((word, wi) => [
-                  <div key={`${word}-${wi}`} className="inline-block overflow-hidden whitespace-nowrap -mt-[0.3em] pt-[0.3em] pb-[0.04em] align-top">
-                    {Array.from(word).map((ch, ci) => (
-                      <motion.div
-                        key={`${word}-${wi}-${ch}-${ci}`}
-                        className="inline-block whitespace-pre"
-                        initial={reduce ? false : { y: "120%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ duration: 0.7, ease: EASE_OUT, delay: start + (offsets[wi] + ci) * 0.025 }}
-                      >
-                        {ch}
-                      </motion.div>
-                    ))}
-                  </div>,
-                  wi < words.length - 1 ? " " : null,
-                ])}
+                {hasArabicScript
+                  ? words.flatMap((word, wi) => [
+                      <div key={`${word}-${wi}`} className="inline-block overflow-hidden -mt-[0.2em] pt-[0.2em] pb-[0.18em] align-top">
+                        <motion.div
+                          className="inline-block whitespace-nowrap"
+                          initial={reduce ? false : { y: "115%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ duration: 0.75, ease: EASE_OUT, delay: start + wi * 0.1 }}
+                        >
+                          {word}
+                        </motion.div>
+                      </div>,
+                      wi < words.length - 1 ? " " : null,
+                    ])
+                  : words.flatMap((word, wi) => [
+                      <div key={`${word}-${wi}`} className="inline-block overflow-hidden whitespace-nowrap -mt-[0.3em] pt-[0.3em] pb-[0.04em] align-top">
+                        {Array.from(word).map((ch, ci) => (
+                          <motion.div
+                            key={`${word}-${wi}-${ch}-${ci}`}
+                            className="inline-block whitespace-pre"
+                            initial={reduce ? false : { y: "120%" }}
+                            animate={{ y: "0%" }}
+                            transition={{ duration: 0.7, ease: EASE_OUT, delay: start + (offsets[wi] + ci) * 0.025 }}
+                          >
+                            {ch}
+                          </motion.div>
+                        ))}
+                      </div>,
+                      wi < words.length - 1 ? " " : null,
+                    ])}
               </div>
             </h1>
 
             {script && (
               <motion.p
                 aria-hidden="true"
-                initial={reduce ? false : { clipPath: "inset(-20% 100% -20% 0%)" }}
-                animate={{ clipPath: "inset(-20% 0% -20% 0%)" }}
-                transition={{ duration: 0.9, ease: EASE_RISE, delay: scriptDelay }}
-                className="pointer-events-none mt-[0.12em] self-end whitespace-nowrap font-[family-name:var(--font-script)] text-[length:11.5vw] leading-none normal-case text-accent -rotate-6 lg:text-[length:calc(var(--text-display)*0.36)]"
+                initial={
+                  reduce
+                    ? false
+                    : hasArabicScript
+                      ? { opacity: 0, y: 12 }
+                      : { clipPath: "inset(-20% 100% -20% 0%)" }
+                }
+                animate={
+                  hasArabicScript
+                    ? { opacity: 1, y: 0 }
+                    : { clipPath: "inset(-20% 0% -20% 0%)" }
+                }
+                transition={{ duration: 0.9, ease: hasArabicScript ? EASE_OUT : EASE_RISE, delay: scriptDelay }}
+                className={cn(
+                  "pointer-events-none mt-[0.12em] whitespace-nowrap font-[family-name:var(--font-script)] leading-none normal-case text-accent",
+                  hasArabicScript
+                    ? "self-center text-[length:clamp(1.75rem,5.5vw,3.5rem)] leading-[1.35]"
+                    : "self-end text-[length:11.5vw] -rotate-6 lg:text-[length:calc(var(--text-display)*0.36)]",
+                )}
               >
                 {script}
               </motion.p>

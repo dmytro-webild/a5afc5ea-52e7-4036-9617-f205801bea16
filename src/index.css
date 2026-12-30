@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Instrument+Serif&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -126,7 +127,7 @@
     margin: 0;
     background-color: var(--background);
     color: var(--foreground);
-    font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: var(--font-body);
     font-weight: 400;
     font-stretch: 112%;
     letter-spacing: 0;
@@ -134,12 +135,53 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Instrument Serif", "Bodoni 72", Didot, Georgia, serif;
+    font-family: var(--font-heading);
     font-weight: var(--heading-weight);
     font-stretch: 100%;
     letter-spacing: var(--heading-tracking);
     line-height: var(--heading-leading);
     text-transform: uppercase;
+  }
+
+  html[dir="rtl"] {
+    --font-heading: "Noto Naskh Arabic", "Instrument Serif", Georgia, serif;
+    --font-body: "Noto Sans Arabic", "Archivo", Arial, sans-serif;
+    --font-label: "Noto Sans Arabic", "Archivo", Arial, sans-serif;
+    --font-script: "Noto Naskh Arabic", Georgia, serif;
+    --heading-weight: 600;
+    --heading-tracking: 0em;
+    --heading-leading: 1.25;
+    --label-tracking: 0em;
+    --label-case: none;
+  }
+
+  html[dir="rtl"] body {
+    font-stretch: 100%;
+    line-height: 1.7;
+  }
+
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4,
+  html[dir="rtl"] h5,
+  html[dir="rtl"] h6 {
+    text-transform: none;
+    letter-spacing: 0;
+    font-stretch: 100%;
+  }
+
+  html[dir="rtl"] .uppercase {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  html[dir="rtl"] .btn-primary,
+  html[dir="rtl"] .btn-secondary,
+  html[dir="rtl"] .btn-link {
+    font-stretch: 100%;
+    letter-spacing: 0;
+    text-transform: none;
   }
 }
 

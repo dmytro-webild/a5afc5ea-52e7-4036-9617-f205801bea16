@@ -28,6 +28,7 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
   const Tag = as;
   const wordsRef = useRef<HTMLDivElement>(null);
   const words = (text ?? "").split(/\s+/).filter(Boolean);
+  const hasArabicScript = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test((text ?? "") + (script ?? ""));
   const lineOf = useWordLines(wordsRef, text ?? "");
   const lineCount = words.length ? Math.max(0, ...lineOf) + 1 : 0;
   if (!words.length && !script) return null;
@@ -39,19 +40,24 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
     hidden: { y: "105%" },
     show: { y: "0%", transition: { duration: 1.2, ease: EASE, delay: delay + i * 0.08 } },
   });
-  const scriptVariants: Variants = {
-    hidden: { clipPath: "inset(-20% 100% -20% 0%)" },
-    show: { clipPath: "inset(-20% 0% -20% 0%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
-  };
+  const scriptVariants: Variants = hasArabicScript
+    ? {
+        hidden: { opacity: 0, y: 12 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE, delay: delay + 0.28 + lineCount * 0.08 } },
+      }
+    : {
+        hidden: { clipPath: "inset(-20% 100% -20% 0%)" },
+        show: { clipPath: "inset(-20% 0% -20% 0%)", transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: delay + 0.35 + lineCount * 0.08 } },
+      };
 
   return (
-    <div className={cn("flex w-full flex-col", align === "center" ? "items-center text-center" : "items-start text-left")}>
+    <div className={cn("flex w-full flex-col", align === "center" ? "items-center text-center" : "items-start text-start")}>
       <motion.div className="relative" {...trigger}>
         {words.length > 0 && (
           <Tag aria-label={text} className={cn("text-[length:var(--text-h1)] [overflow-wrap:anywhere]", className)}>
             <div ref={wordsRef} aria-hidden="true">
               {words.flatMap((word, i) => [
-                <div key={i} data-word className="inline-block overflow-hidden -mt-[0.3em] pt-[0.3em] pb-[0.06em] align-top">
+                <div key={i} data-word className="inline-block overflow-hidden -mt-[0.35em] pt-[0.35em] pb-[0.16em] align-top">
                   <motion.div className="block" variants={lineVariants(lineOf[i] ?? 0)}>
                     {word}
                   </motion.div>
@@ -65,8 +71,11 @@ const EraTitle = ({ text, script, as = "h2", align = "center", rule = false, del
           <motion.p
             aria-hidden={words.length ? true : undefined}
             className={cn(
-              "pointer-events-none font-[family-name:var(--font-script)] text-[length:calc(var(--text-h1)*0.62)] leading-none tracking-normal normal-case",
-              words.length ? "ml-auto mt-[0.1em] w-max -rotate-6" : "relative",
+              "pointer-events-none font-[family-name:var(--font-script)] leading-none tracking-normal normal-case",
+              hasArabicScript
+                ? "text-[length:calc(var(--text-h1)*0.48)] leading-[1.35]"
+                : "text-[length:calc(var(--text-h1)*0.62)]",
+              words.length ? cn("ms-auto mt-[0.1em] w-max", !hasArabicScript && "-rotate-6") : "relative",
               scriptClassName,
             )}
             variants={scriptVariants}
