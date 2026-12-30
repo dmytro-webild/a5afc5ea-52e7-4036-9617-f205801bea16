@@ -56,8 +56,8 @@ const TestimonialPhotoQuote = ({
     <section ref={sectionRef} aria-label={ariaLabel} className="relative -mb-[100svh] text-white">
       <div className="sticky top-0 h-svh overflow-hidden">
         <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-center" />
-        <div aria-hidden="true" className="absolute inset-0 bg-black/30" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
       </div>
       <div className="relative -mt-[100svh]">
         {items.map((item, i) => (

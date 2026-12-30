@@ -9,6 +9,14 @@ export default function Layout() {
         <NavbarSealCornerMedia
           brand="Manasek Al Bait Hotel"
           delay={0}
+          navItems={[
+            { name: "About", href: "#about" },
+            { name: "Amenities", href: "#product-shop-niche" },
+            { name: "Rooms", href: "#pricing" },
+            { name: "Reviews", href: "#testimonial" },
+            { name: "FAQ", href: "#faq-plus-accordion" },
+            { name: "Contact", href: "#contact-visit-arch" }
+          ]}
           cta={{
             text: "Send an inquiry",
             href: "#contact-visit-arch"
@@ -22,8 +30,8 @@ export default function Layout() {
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterPlumPhone
           brand="Manasek Al Bait Hotel"
-          phone="+00 000 000 000"
-          email="hello@example.com"
+          phone=""
+          email=""
           address={[
             "CR49+H5P",
             "Ibrahim Al Khalil",
@@ -39,11 +47,11 @@ export default function Layout() {
                   href: "#about"
                 },
                 {
-                  text: "Facilities",
+                  text: "Amenities",
                   href: "#product-shop-niche"
                 },
                 {
-                  text: "Rates",
+                  text: "Rooms",
                   href: "#pricing"
                 }
               ]
@@ -62,19 +70,6 @@ export default function Layout() {
                 {
                   text: "Send an inquiry",
                   href: "#contact-visit-arch"
-                }
-              ]
-            },
-            {
-              title: "Legal",
-              links: [
-                {
-                  text: "Privacy policy",
-                  href: "#"
-                },
-                {
-                  text: "Terms of service",
-                  href: "#"
                 }
               ]
             }

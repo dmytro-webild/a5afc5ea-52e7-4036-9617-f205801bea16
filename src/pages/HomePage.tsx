@@ -16,23 +16,23 @@ const HERO_TUNNEL_SCREENS = [
     alt: "Double room at Manasek Al Bait Hotel with a double bed, white linens, wardrobe, air conditioning, mini fridge with kettle, and wall-mounted TV"
   },
   {
-    src: "https://img.b2bpic.net/free-photo/timelapse-shot-lights-italy-venice-canals-night-time_181624-9788.jpg",
-    alt: "mosque at dusk"
+    src: "photo://Masjid al Haram Makkah mosque illuminated at night",
+    alt: "Masjid al Haram mosque in Makkah illuminated at night"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208413-djpm8zbx.png",
     alt: "Triple room at Manasek Al Bait Hotel with three single beds, dark wood and grey padded headboard panels, wall sconces, and patterned navy carpet"
   },
   {
-    src: "https://img.b2bpic.net/free-photo/view-famous-grand-mosque-abu-dhabi-by-night-uae_268835-1071.jpg",
-    alt: "grand mosque courtyard minarets night"
+    src: "photo://Masjid al Haram courtyard and Kaaba in Makkah",
+    alt: "Masjid al Haram courtyard and the Kaaba in Makkah"
   },
   {
     src: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208416-bc2xhlc8.png",
     alt: "Quadruple room at Manasek Al Bait Hotel with four single beds dressed in white linens and sage green runners, rolled towels, slippers, and grey curtains"
   },
   {
-    src: "https://img.b2bpic.net/free-photo/bangkok-thailand-august-12-2016-beautiful-luxury-bedroom-int_1203-2347.jpg",
+    src: "photo://Makkah clock tower and skyline at sunset",
     alt: "Makkah skyline and clock tower near the Haram at sunset"
   },
   {
@@ -107,11 +107,11 @@ export default function HomePage() {
           items={[
             {
               imageSrc: "https://img.b2bpic.net/free-photo/modern-bedroom-with-elegant-bed-stylish-interior-neutral-warm-tones_169016-72752.jpg",
-              imageAlt: "Modern bedroom with an elegant bed stylish interior in neutral warm tones"
+              imageAlt: "Modern bedroom with an elegant bed and warm neutral interior tones"
             },
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/historic-stairwell-lightwell-up-light_169016-69959.jpg",
-              imageAlt: "Historic stairwell lightwell up to the light"
+              imageSrc: "photo://serene hotel lobby warm stone arches sunlight",
+              imageAlt: "Serene hotel lobby with warm stone arches and soft natural light"
             }
           ]}
         />
@@ -131,13 +131,6 @@ export default function HomePage() {
               imageAlt: "Modern tokyo street background"
             },
             {
-              name: "Concierge desk",
-              price: "Included",
-              description: "Help with local directions, transport, and stay requests.",
-              imageSrc: "https://img.b2bpic.net/free-photo/golden-bell-hotel_1398-2928.jpg",
-              imageAlt: "Golden bell  in hotel"
-            },
-            {
               name: "Spacious suites",
               price: "On inquiry",
               description: "Room to rest comfortably alone or with family.",
@@ -145,32 +138,39 @@ export default function HomePage() {
               imageAlt: "Spacious room at Manasek Al Bait Hotel with five single beds, warm recessed lighting, and dark wood finishes"
             },
             {
+              name: "Prayer areas",
+              price: "Included",
+              description: "Dedicated spaces set aside for daily prayers.",
+              imageSrc: "photo://serene mosque prayer hall carpets arch warm light",
+              imageAlt: "Quiet carpeted prayer hall with warm arched lighting"
+            },
+            {
+              name: "Concierge desk",
+              price: "Included",
+              description: "Help with local directions, transport, and stay requests.",
+              imageSrc: "https://img.b2bpic.net/free-photo/golden-bell-hotel_1398-2928.jpg",
+              imageAlt: "Golden concierge bell at the hotel reception desk"
+            },
+            {
               name: "On-site dining",
               price: "On site",
               description: "Local and international dishes served daily.",
-              imageSrc: "https://img.b2bpic.net/free-photo/life-style_1122-1851.jpg",
-              imageAlt: "life style"
+              imageSrc: "photo://elegant hotel dining table breakfast warm light",
+              imageAlt: "Hotel dining room set with breakfast in warm morning light"
             },
             {
               name: "Quiet lounge",
               price: "Included",
               description: "A calm indoor space to sit and reflect.",
               imageSrc: "https://img.b2bpic.net/free-photo/relax-sofa-window_1150-12924.jpg",
-              imageAlt: "relax sofa and window"
+              imageAlt: "Comfortable lounge sofa beside a sunlit window"
             },
             {
               name: "Free Wi-Fi",
               price: "Complimentary",
               description: "Stay in touch with family back home.",
-              imageSrc: "https://img.b2bpic.net/free-photo/glass-orange-juice-desktop-near-laptop-morning_169016-24917.jpg",
-              imageAlt: "A glass of orange juice on the desktop near the laptop in the morning"
-            },
-            {
-              name: "Prayer areas",
-              price: "Included",
-              description: "Dedicated spaces set aside for daily prayers.",
-              imageSrc: "https://img.b2bpic.net/free-photo/ramadan-celebration-digital-art_23-2151358100.jpg",
-              imageAlt: "Ramadan celebration digital art"
+              imageSrc: "photo://quiet hotel desk with laptop warm morning light",
+              imageAlt: "Laptop on a calm hotel room desk in warm morning light"
             }
           ]}
         />
@@ -330,7 +330,7 @@ export default function HomePage() {
             }
           ]}
           imageSrc="https://img.b2bpic.net/free-photo/luxury-bedroom-interior-with-rich-furniture-scenic-view-from-walkout-deck_1258-111480.jpg"
-          imageAlt="Luxury bedroom interior with rich furniture and scenic view from walkout deck"
+          imageAlt="Quiet hotel suite interior with warm furnishings"
           ariaLabel="Guest reviews"
         />
       </div>
