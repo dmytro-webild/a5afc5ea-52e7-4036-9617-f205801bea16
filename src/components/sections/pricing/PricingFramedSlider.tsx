@@ -31,6 +31,10 @@ type PricingFramedSliderProps = {
   imageSrc?: string;
   imageAlt?: string;
   ariaLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  ofLabel?: string;
+  dir?: "ltr" | "rtl";
   className?: string;
 };
 
@@ -43,6 +47,10 @@ const PricingFramedSlider = ({
   imageSrc,
   imageAlt = "",
   ariaLabel,
+  prevLabel = "Previous",
+  nextLabel = "Next",
+  ofLabel = "of",
+  dir = "ltr",
   className,
 }: PricingFramedSliderProps) => {
   const reduce = useReducedMotion();
@@ -54,11 +62,16 @@ const PricingFramedSlider = ({
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const leadY = useTransform(scrollYProgress, [0, 1], ["0%", "-6%"]);
   const count = items.length;
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: count > 1, align: "center" });
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: count > 1, align: "center", direction: dir });
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
   const onSelect = useCallback((api: EmblaCarouselType) => setActive(api.selectedScrollSnap()), []);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    emblaApi.reInit({ loop: count > 1, align: "center", direction: dir });
+  }, [emblaApi, dir, count]);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -105,7 +118,7 @@ const PricingFramedSlider = ({
             <div ref={emblaRef} className="overflow-hidden">
               <ul className="flex">
                 {items.map((item, i) => (
-                  <li key={`${i}-${item.name}`} aria-roledescription="slide" aria-label={`${i + 1} of ${count}`} className="min-w-0 shrink-0 grow-0 basis-full">
+                  <li key={`${i}-${item.name}`} aria-roledescription="slide" aria-label={`${i + 1} ${ofLabel} ${count}`} className="min-w-0 shrink-0 grow-0 basis-full">
                     <div className="grid grid-cols-1 gap-[clamp(1.5rem,3vw,2.5rem)] lg:grid-cols-[1fr_minmax(0,22rem)_1fr] lg:items-end xl:grid-cols-[1fr_minmax(0,26rem)_1fr]">
                       {item.imageSrc && (
                         <div className="order-1 mx-auto flex aspect-[4/5] w-full max-w-[26rem] flex-col overflow-hidden rounded-[var(--radius-image)] lg:order-2">
@@ -114,7 +127,7 @@ const PricingFramedSlider = ({
                       )}
                       <h3 className="order-2 text-center text-[length:var(--text-h1)] [overflow-wrap:anywhere] lg:order-4 lg:col-span-3">{item.name}</h3>
                       {item.specs && item.specs.length > 0 && (
-                        <dl className="order-3 grid grid-cols-3 justify-items-center gap-x-[var(--gap)] gap-y-6 text-center lg:order-1 lg:grid-cols-1 lg:justify-items-end lg:text-right">
+                        <dl className="order-3 grid grid-cols-3 justify-items-center gap-x-[var(--gap)] gap-y-6 text-center lg:order-1 lg:grid-cols-1 lg:justify-items-end lg:text-end">
                           {item.specs.map((spec, s) => (
                             <div key={s} className="flex flex-col gap-1.5">
                               <dt className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{spec.label}</dt>
@@ -123,7 +136,7 @@ const PricingFramedSlider = ({
                           ))}
                         </dl>
                       )}
-                      <div className="order-4 flex flex-col items-center gap-4 text-center lg:order-3 lg:items-start lg:text-left">
+                      <div className="order-4 flex flex-col items-center gap-4 text-center lg:order-3 lg:items-start lg:text-start">
                         <div className="flex items-baseline gap-3">
                           <p className="text-[length:var(--text-h1)] leading-none [font-family:var(--font-heading)]">{item.price}</p>
                           {item.period && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{item.period}</p>}
@@ -144,11 +157,11 @@ const PricingFramedSlider = ({
               <div className="mt-[clamp(2rem,4vw,3rem)] flex items-center justify-center gap-6">
                 <button
                   type="button"
-                  aria-label="Previous"
+                  aria-label={prevLabel}
                   onClick={() => emblaApi?.scrollPrev()}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-current/40 transition-colors duration-300 hover:border-current"
                 >
-                  <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4 rtl:rotate-180" aria-hidden="true">
                     <path d="M10 3 5 8l5 5" stroke="currentColor" strokeWidth={1} />
                   </svg>
                 </button>
@@ -159,11 +172,11 @@ const PricingFramedSlider = ({
                 </div>
                 <button
                   type="button"
-                  aria-label="Next"
+                  aria-label={nextLabel}
                   onClick={() => emblaApi?.scrollNext()}
                   className="flex h-11 w-11 items-center justify-center rounded-full border border-current/40 transition-colors duration-300 hover:border-current"
                 >
-                  <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" className="h-4 w-4 rtl:rotate-180" aria-hidden="true">
                     <path d="m6 3 5 5-5 5" stroke="currentColor" strokeWidth={1} />
                   </svg>
                 </button>

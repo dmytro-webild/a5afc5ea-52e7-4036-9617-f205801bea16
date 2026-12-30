@@ -25,6 +25,7 @@ type ContactVisitArchProps = VisitDetails & {
   sentText?: string;
   sendingText?: string;
   errorText?: string;
+  openMapsText?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -49,6 +50,7 @@ const ContactVisitArch = ({
   sentText = "Thank you, we will write soon",
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
+  openMapsText = "Open in Google Maps",
   ariaLabel,
   className,
 }: ContactVisitArchProps) => {
@@ -163,10 +165,10 @@ const ContactVisitArch = ({
                     {address.trim() && (
                       <>
                         <a href={directionsHref(address)} target="_blank" rel="noopener noreferrer" className="max-w-[20rem] transition-opacity duration-300 hover:opacity-75">
-                          <p className="text-balance text-[length:var(--text-body)] leading-[1.5] text-deep-foreground/85 [overflow-wrap:anywhere]">{address}</p>
+                          <p dir="ltr" className="text-balance text-[length:var(--text-body)] leading-[1.5] text-deep-foreground/85 [overflow-wrap:anywhere]">{address}</p>
                         </a>
                         <a href={directionsHref(address)} target="_blank" rel="noopener noreferrer" className="btn-link mt-2 text-deep-foreground">
-                          Open in Google Maps
+                          {openMapsText}
                         </a>
                       </>
                     )}
