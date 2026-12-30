@@ -108,7 +108,7 @@ export default function HomePage() {
               name: "Spacious suites",
               price: "On inquiry",
               description: "Room to rest comfortably alone or with family.",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png?_wi=1",
               imageAlt: "Spacious room at Manasek Al Bait Hotel with five single beds, warm recessed lighting, and dark wood finishes"
             },
             {
@@ -245,7 +245,7 @@ export default function HomePage() {
                   value: "Private"
                 }
               ],
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3ODCphkCsUpbc7gLI69Ryg1SSHb/uploaded-1798671208418-1ygpatb1.png?_wi=2",
               imageAlt: "Quintuple room at Manasek Al Bait Hotel with five single beds, padded grey and dark wood headboard with recessed lighting, and patterned carpet",
               cta: {
                 text: "Request rates",
